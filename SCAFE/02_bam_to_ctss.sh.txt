@@ -1,0 +1,23 @@
+
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+# Convert single-cell BAM alignments into CTSS files
+
+SAMPLE_ID="${1:?Provide sample ID}"
+BAM_PATH="${2:?Provide BAM file path}"
+GENOME="${3:-hg38.gencode_v32}"
+
+OUT_DIR="results/scafe/${SAMPLE_ID}/bam_to_ctss"
+
+mkdir -p "$OUT_DIR"
+
+scafe.tool.sc.bam_to_ctss \
+    --min_MAPQ 10 \
+    --exclude_flag '128,4' \
+    --overwrite=yes \
+    --bamPath="$BAM_PATH" \
+    --genome="$GENOME" \
+    --outputPrefix="$SAMPLE_ID" \
+    --outDir="$OUT_DIR"

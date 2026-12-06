@@ -1,0 +1,22 @@
+
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+# Cluster transcription start sites
+
+SAMPLE_ID="${1:?Provide sample ID}"
+CTSS_BED="${2:?Provide input CTSS BED file}"
+
+OUT_DIR="results/scafe/${SAMPLE_ID}/cluster"
+
+mkdir -p "$OUT_DIR"
+
+scafe.tool.cm.cluster \
+    --min_cluster_count=10 \
+    --min_summit_count=5 \
+    --min_num_sample_expr_cluster=5 \
+    --overwrite=yes \
+    --cluster_ctss_bed_path="$CTSS_BED" \
+    --outputPrefix="$SAMPLE_ID" \
+    --outDir="$OUT_DIR"

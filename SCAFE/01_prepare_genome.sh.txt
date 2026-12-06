@@ -1,0 +1,26 @@
+
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+# Prepare a custom GRCh38 reference genome for SCAFE
+
+# Input files
+GTF="reference/genes.gtf"
+FASTA="reference/genome_fixed.fa"
+CHROM_LIST="reference/chrom_list_fixed.txt"
+MASK_BED="reference/empty_mask.bed.gz"
+
+# Output directory
+OUT_DIR="reference/scafe_genome"
+
+mkdir -p "$OUT_DIR"
+
+scafe.tool.cm.prep_genome \
+    --overwrite=yes \
+    --gtf_path="$GTF" \
+    --fasta_path="$FASTA" \
+    --chrom_list_path="$CHROM_LIST" \
+    --mask_bed_path="$MASK_BED" \
+    --outputPrefix=GRCh38 \
+    --outDir="$OUT_DIR"

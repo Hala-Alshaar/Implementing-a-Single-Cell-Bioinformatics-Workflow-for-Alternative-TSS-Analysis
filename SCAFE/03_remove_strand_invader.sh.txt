@@ -1,0 +1,24 @@
+
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+# Identify strand-invasion artefacts
+
+SAMPLE_ID="${1:?Provide sample ID}"
+GENOME="${2:-hg38.gencode_v32}"
+
+CTSS_BED="results/scafe/${SAMPLE_ID}/bam_to_ctss/${SAMPLE_ID}/bed/${SAMPLE_ID}.collapse.ctss.bed.gz"
+
+OUT_DIR="results/scafe/${SAMPLE_ID}/remove_strand_invader"
+
+mkdir -p "$OUT_DIR"
+
+scafe.tool.cm.remove_strand_invader \
+    --min_edit_distance=3 \
+    --min_end_non_G_num=1 \
+    --overwrite=yes \
+    --ctss_bed_path="$CTSS_BED" \
+    --genome="$GENOME" \
+    --outputPrefix="$SAMPLE_ID" \
+    --outDir="$OUT_DIR"
