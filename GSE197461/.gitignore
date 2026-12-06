@@ -1,0 +1,12 @@
+data/
+reference/
+results/
+sample_sheet.csv
+.Rhistory
+.RData
+.Rproj.user/
+*.rds
+*.RDS
+*.bam
+*.bai
+*.fastq.gz
